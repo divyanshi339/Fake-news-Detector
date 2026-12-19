@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: truthlens-bhumi109
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && npm ci --include=dev && npm run build
+    # Mount the React build after FastAPI's existing API routes.
+    startCommand: >-
+      python -c 'import os, uvicorn;
+      from fastapi.staticfiles import StaticFiles;
+      from main import app;
+      app.mount("/", StaticFiles(directory="dist", html=True), name="frontend");
+      uvicorn.run(app, host="0.0.0.0", port=int(os.environ["PORT"]))'
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.9"
+      - key: NODE_VERSION
+        value: "22"
+      # main.tsx strips the trailing slash so requests use /api/predict.
+      - key: VITE_API_URL
+        value: "/"

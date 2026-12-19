@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.venv/
+.env
+__pycache__/
+
+# Local research candidate only
+fake_news_model_v2.joblib

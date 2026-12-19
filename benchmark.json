@@ -1,0 +1,668 @@
+{
+  "hashes": {
+    "chenxwh/AVeriTeC/resolve/main/data/train.json": "ae5eda7c42ddf1695ef185a7ba1bc716928f5adf57103e4f78aae5f9afe00f9c",
+    "chenxwh/AVeriTeC/resolve/main/data/dev.json": "499793726b4a5406780928a3d9dedc48d6dd53de778f22437d129cacdb08e300",
+    "datasets/TrustworthyComp/ClaimReview2025Q4/resolve/main/claim_review_2025q4.json": "b399c9add5de2957d49d85c660af6f2d34f4729761666981d78df0734371de2c"
+  },
+  "counts": [
+    {
+      "FAKE": 1287,
+      "REAL": 412
+    },
+    {
+      "REAL": 73,
+      "FAKE": 229
+    },
+    {
+      "FAKE": 591,
+      "REAL": 125
+    }
+  ],
+  "reviewers": {
+    "aap-factcheck": 65,
+    "full-fact": 70,
+    "snopes.com": 240,
+    "lead-stories": 165,
+    "the-quint": 64,
+    "alt-news": 44,
+    "medical-dialogues-": 11,
+    "vishvas-news": 35,
+    "factcheckhub": 4,
+    "boom": 12,
+    "science-feedback": 5,
+    "digiteye": 1
+  },
+  "validation": [
+    {
+      "kind": "word",
+      "span": [
+        1,
+        1
+      ],
+      "cv": 0.6279665311244226,
+      "validation": 0.5748124081380057,
+      "params": {
+        "tfidfvectorizer__sublinear_tf": true,
+        "tfidfvectorizer__stop_words": [
+          "the",
+          "an",
+          "of",
+          "and"
+        ],
+        "tfidfvectorizer__preprocessor": "lemma",
+        "tfidfvectorizer__min_df": 1,
+        "tfidfvectorizer__max_features": 50000,
+        "tfidfvectorizer__max_df": 0.95,
+        "linearsvc__class_weight": "balanced",
+        "linearsvc__C": 0.1
+      }
+    },
+    {
+      "kind": "word",
+      "span": [
+        1,
+        2
+      ],
+      "cv": 0.6381538223629382,
+      "validation": 0.556314894600439,
+      "params": {
+        "tfidfvectorizer__sublinear_tf": true,
+        "tfidfvectorizer__stop_words": null,
+        "tfidfvectorizer__preprocessor": "clean",
+        "tfidfvectorizer__min_df": 1,
+        "tfidfvectorizer__max_features": 50000,
+        "tfidfvectorizer__max_df": 1.0,
+        "linearsvc__class_weight": "balanced",
+        "linearsvc__C": 0.1
+      }
+    },
+    {
+      "kind": "word",
+      "span": [
+        1,
+        3
+      ],
+      "cv": 0.6312350311852094,
+      "validation": 0.5536945812807882,
+      "params": {
+        "tfidfvectorizer__sublinear_tf": true,
+        "tfidfvectorizer__stop_words": [
+          "the",
+          "an",
+          "of",
+          "and"
+        ],
+        "tfidfvectorizer__preprocessor": "clean",
+        "tfidfvectorizer__min_df": 1,
+        "tfidfvectorizer__max_features": 25000,
+        "tfidfvectorizer__max_df": 1.0,
+        "linearsvc__class_weight": "balanced",
+        "linearsvc__C": 0.1
+      }
+    },
+    {
+      "kind": "char_wb",
+      "span": [
+        3,
+        5
+      ],
+      "cv": 0.6244330933960087,
+      "validation": 0.5679032377018954,
+      "params": {
+        "tfidfvectorizer__sublinear_tf": true,
+        "tfidfvectorizer__preprocessor": "lemma",
+        "tfidfvectorizer__min_df": 4,
+        "tfidfvectorizer__max_features": 25000,
+        "tfidfvectorizer__max_df": 1.0,
+        "linearsvc__class_weight": "balanced",
+        "linearsvc__C": 0.1
+      }
+    }
+  ],
+  "baseline": {
+    "audit": {
+      "total": 50000,
+      "flagged": 743,
+      "strongest": [
+        [
+          "reuters",
+          6.286234989018764
+        ],
+        [
+          "said",
+          4.994977357678319
+        ],
+        [
+          "via",
+          -2.8248798082562803
+        ],
+        [
+          "washington reuters",
+          2.6654087070537753
+        ],
+        [
+          "video",
+          -2.5907102044495525
+        ],
+        [
+          "said on",
+          1.8607268246306246
+        ],
+        [
+          "read more",
+          -1.686202790226236
+        ],
+        [
+          "reuters the",
+          1.5225934610060705
+        ],
+        [
+          "said in",
+          1.353001320918771
+        ],
+        [
+          "image via",
+          -1.2479465925684232
+        ],
+        [
+          "reuters president",
+          1.1123689246897606
+        ],
+        [
+          "york reuters",
+          0.957410123198514
+        ],
+        [
+          "said the",
+          0.782452045635153
+        ],
+        [
+          "told reuters",
+          0.7156917649414702
+        ],
+        [
+          "london reuters",
+          0.6534763630068928
+        ],
+        [
+          "reuters former",
+          0.6209259853173925
+        ],
+        [
+          "it said",
+          0.6208902464172572
+        ],
+        [
+          "he said",
+          0.5784516919412226
+        ],
+        [
+          "reuters republican",
+          0.5779201899703432
+        ],
+        [
+          "via flickr",
+          -0.5279328052770496
+        ]
+      ],
+      "probes": {
+        "headline": [
+          -0.03868,
+          1.6589,
+          0.79709,
+          -0.10228,
+          -0.99709
+        ],
+        "report": [
+          0.02934,
+          0.82212,
+          0.40695,
+          0.00174,
+          -0.43057
+        ],
+        "location": [
+          0.11716,
+          1.24974,
+          0.66261,
+          0.06782,
+          -0.54173
+        ],
+        "date": [
+          0.00221,
+          0.80072,
+          0.38252,
+          -0.02472,
+          -0.46028
+        ],
+        "name": [
+          0.05073,
+          0.86126,
+          0.43703,
+          0.0216,
+          -0.42
+        ],
+        "number": [
+          0.05467,
+          0.83376,
+          0.42571,
+          0.02684,
+          -0.39798
+        ],
+        "opposite": [
+          0.18732,
+          0.97969,
+          0.56523,
+          0.15443,
+          -0.27651
+        ],
+        "video": [
+          -1.09944,
+          0.38543,
+          -0.38824,
+          -1.04195,
+          -1.85349
+        ],
+        "sensational": [
+          0.06858,
+          1.38987,
+          0.70908,
+          0.01207,
+          -0.69448
+        ],
+        "launch": [
+          -0.10692,
+          1.07362,
+          0.46096,
+          -0.14297,
+          -0.78038
+        ]
+      }
+    },
+    "claims": {
+      "FAKE": {
+        "precision": 0.8393782383419689,
+        "recall": 0.8223350253807107,
+        "f1-score": 0.8307692307692308,
+        "support": 591.0
+      },
+      "REAL": {
+        "precision": 0.23357664233576642,
+        "recall": 0.256,
+        "f1-score": 0.24427480916030533,
+        "support": 125.0
+      },
+      "accuracy": 0.723463687150838,
+      "macro avg": {
+        "precision": 0.5364774403388677,
+        "recall": 0.5391675126903553,
+        "f1-score": 0.5375220199647681,
+        "support": 716.0
+      },
+      "weighted avg": {
+        "precision": 0.7336167865252436,
+        "recall": 0.723463687150838,
+        "f1-score": 0.728378444873818,
+        "support": 716.0
+      },
+      "total": 716,
+      "rejected": 0,
+      "confusion": [
+        [
+          486,
+          105,
+          0
+        ],
+        [
+          93,
+          32,
+          0
+        ]
+      ]
+    },
+    "articles": {
+      "FAKE": {
+        "precision": 0.9919571045576407,
+        "recall": 0.9866666666666667,
+        "f1-score": 0.9893048128342246,
+        "support": 750.0
+      },
+      "REAL": {
+        "precision": 0.986737400530504,
+        "recall": 0.992,
+        "f1-score": 0.9893617021276596,
+        "support": 750.0
+      },
+      "accuracy": 0.9893333333333333,
+      "macro avg": {
+        "precision": 0.9893472525440723,
+        "recall": 0.9893333333333334,
+        "f1-score": 0.9893332574809421,
+        "support": 1500.0
+      },
+      "weighted avg": {
+        "precision": 0.9893472525440723,
+        "recall": 0.9893333333333333,
+        "f1-score": 0.9893332574809421,
+        "support": 1500.0
+      },
+      "total": 1500,
+      "rejected": 0,
+      "confusion": [
+        [
+          740,
+          10,
+          0
+        ],
+        [
+          6,
+          744,
+          0
+        ]
+      ]
+    },
+    "article_validation": {
+      "FAKE": {
+        "precision": 0.9959623149394348,
+        "recall": 0.9866666666666667,
+        "f1-score": 0.9912926992632284,
+        "support": 750.0
+      },
+      "REAL": {
+        "precision": 0.9867899603698811,
+        "recall": 0.996,
+        "f1-score": 0.9913735899137359,
+        "support": 750.0
+      },
+      "accuracy": 0.9913333333333333,
+      "macro avg": {
+        "precision": 0.9913761376546579,
+        "recall": 0.9913333333333334,
+        "f1-score": 0.9913331445884821,
+        "support": 1500.0
+      },
+      "weighted avg": {
+        "precision": 0.9913761376546579,
+        "recall": 0.9913333333333333,
+        "f1-score": 0.9913331445884821,
+        "support": 1500.0
+      },
+      "total": 1500,
+      "rejected": 0,
+      "confusion": [
+        [
+          740,
+          10,
+          0
+        ],
+        [
+          3,
+          747,
+          0
+        ]
+      ]
+    }
+  },
+  "candidate": {
+    "audit": {
+      "total": 50000,
+      "flagged": 12,
+      "strongest": [
+        [
+          "said",
+          3.2650946463442803
+        ],
+        [
+          "via",
+          -1.9985039939341014
+        ],
+        [
+          "reuters",
+          1.8548086527286543
+        ],
+        [
+          "video",
+          -1.7018247102694308
+        ],
+        [
+          "cnn",
+          -0.3031803514040067
+        ],
+        [
+          "bbc",
+          -0.18030891860334927
+        ],
+        [
+          "subscribe",
+          -0.17269805925174736
+        ],
+        [
+          "ap",
+          -0.16984452415787687
+        ],
+        [
+          "afp",
+          -0.08175578018103885
+        ],
+        [
+          "copyright",
+          -0.0381898650493977
+        ],
+        [
+          "advertisement",
+          -0.01283461431217541
+        ],
+        [
+          "pti",
+          0.004844487751902684
+        ]
+      ],
+      "probes": {
+        "headline": [
+          -0.18565,
+          -0.18565,
+          0.23509,
+          -0.18565,
+          -0.18565
+        ],
+        "report": [
+          -0.08285,
+          -0.08285,
+          0.13975,
+          -0.08285,
+          -0.08285
+        ],
+        "location": [
+          -0.10791,
+          -0.10791,
+          0.10397,
+          -0.10791,
+          -0.10791
+        ],
+        "date": [
+          -0.08473,
+          -0.08473,
+          0.13982,
+          -0.08473,
+          -0.08473
+        ],
+        "name": [
+          -0.10487,
+          -0.10487,
+          0.11188,
+          -0.10487,
+          -0.10487
+        ],
+        "number": [
+          -0.04945,
+          -0.04945,
+          0.16828,
+          -0.04945,
+          -0.04945
+        ],
+        "opposite": [
+          0.00833,
+          0.00833,
+          0.23205,
+          0.00833,
+          0.00833
+        ],
+        "video": [
+          -0.87509,
+          -0.87509,
+          -0.57478,
+          -0.87509,
+          -0.87509
+        ],
+        "sensational": [
+          -0.11972,
+          -0.11972,
+          0.25286,
+          -0.11972,
+          -0.11972
+        ],
+        "launch": [
+          -0.27543,
+          -0.27543,
+          0.10194,
+          -0.27543,
+          -0.27543
+        ]
+      }
+    },
+    "claims": {
+      "FAKE": {
+        "precision": 0.8557993730407524,
+        "recall": 0.9238578680203046,
+        "f1-score": 0.8885272579332791,
+        "support": 591.0
+      },
+      "REAL": {
+        "precision": 0.4230769230769231,
+        "recall": 0.264,
+        "f1-score": 0.3251231527093596,
+        "support": 125.0
+      },
+      "accuracy": 0.8086592178770949,
+      "macro avg": {
+        "precision": 0.6394381480588377,
+        "recall": 0.5939289340101523,
+        "f1-score": 0.6068252053213193,
+        "support": 716.0
+      },
+      "weighted avg": {
+        "precision": 0.7802542525861732,
+        "recall": 0.8086592178770949,
+        "f1-score": 0.7901676026916731,
+        "support": 716.0
+      },
+      "total": 716,
+      "rejected": 0,
+      "confusion": [
+        [
+          546,
+          45,
+          0
+        ],
+        [
+          92,
+          33,
+          0
+        ]
+      ]
+    },
+    "articles": {
+      "FAKE": {
+        "precision": 0.989041095890411,
+        "recall": 0.9626666666666667,
+        "f1-score": 0.9756756756756757,
+        "support": 750.0
+      },
+      "REAL": {
+        "precision": 0.9648894668400521,
+        "recall": 0.9893333333333333,
+        "f1-score": 0.9769585253456221,
+        "support": 750.0
+      },
+      "micro avg": {
+        "precision": 0.9766511007338226,
+        "recall": 0.976,
+        "f1-score": 0.976325441813938,
+        "support": 1500.0
+      },
+      "macro avg": {
+        "precision": 0.9769652813652315,
+        "recall": 0.976,
+        "f1-score": 0.9763171005106489,
+        "support": 1500.0
+      },
+      "weighted avg": {
+        "precision": 0.9769652813652315,
+        "recall": 0.976,
+        "f1-score": 0.9763171005106489,
+        "support": 1500.0
+      },
+      "accuracy": 0.976,
+      "total": 1500,
+      "rejected": 1,
+      "confusion": [
+        [
+          722,
+          27,
+          1
+        ],
+        [
+          8,
+          742,
+          0
+        ]
+      ]
+    },
+    "article_validation": {
+      "FAKE": {
+        "precision": 0.989159891598916,
+        "recall": 0.9733333333333334,
+        "f1-score": 0.9811827956989247,
+        "support": 750.0
+      },
+      "REAL": {
+        "precision": 0.9763157894736842,
+        "recall": 0.9893333333333333,
+        "f1-score": 0.9827814569536424,
+        "support": 750.0
+      },
+      "micro avg": {
+        "precision": 0.9826435246995995,
+        "recall": 0.9813333333333333,
+        "f1-score": 0.9819879919946631,
+        "support": 1500.0
+      },
+      "macro avg": {
+        "precision": 0.9827378405363001,
+        "recall": 0.9813333333333334,
+        "f1-score": 0.9819821263262836,
+        "support": 1500.0
+      },
+      "weighted avg": {
+        "precision": 0.9827378405363002,
+        "recall": 0.9813333333333333,
+        "f1-score": 0.9819821263262836,
+        "support": 1500.0
+      },
+      "accuracy": 0.9813333333333333,
+      "total": 1500,
+      "rejected": 2,
+      "confusion": [
+        [
+          730,
+          18,
+          2
+        ],
+        [
+          8,
+          742,
+          0
+        ]
+      ]
+    }
+  }
+}
